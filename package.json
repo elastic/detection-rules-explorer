@@ -3,54 +3,52 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --webpack",
     "prebuild": "tsc -p tsconfig.parseRuleData.json && node .prebuild/parseRuleData.js",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "export": "next export"
+    "build": "next build --webpack",
+    "start": "serve out",
+    "lint": "eslint ."
   },
   "dependencies": {
-    "@elastic/eui": "^111.1.0",
+    "@elastic/eui": "^124.1.0",
     "@emotion/cache": "^11.14.0",
     "@emotion/react": "^11.14.0",
-    "core-js": "^3.48.0",
+    "core-js": "^3.51.0",
+    "moment": "^2.31.0",
+    "next": "^16.5.3",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-lazy-load": "^4.0.1",
-    "regenerator-runtime": "^0.14.1",
-    "tar": "^7.5.13",
-    "toml": "^3.0.0"
+    "regenerator-runtime": "^0.14.1"
   },
   "devDependencies": {
     "@elastic/datemath": "^5.0.3",
     "@emotion/babel-plugin": "^11.13.5",
-    "@next/bundle-analyzer": "^12.3.7",
-    "@types/node": "^16.18.126",
-    "@typescript-eslint/eslint-plugin": "^7.18.0",
-    "axios": "^1.18.0",
-    "copy-webpack-plugin": "^13.0.1",
-    "eslint": "^8.57.1",
-    "eslint-config-next": "^12.3.7",
-    "eslint-config-prettier": "^10.0.0",
-    "eslint-plugin-prettier": "^4.2.5",
-    "glob": "^7.2.0",
+    "@next/bundle-analyzer": "^16.5.3",
+    "@types/node": "^22.20.8",
+    "axios": "^1.22.0",
+    "copy-webpack-plugin": "^14.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "eslint-plugin-prettier": "^5.5.7",
     "iniparser": "^1.0.5",
-    "moment": "^2.30.1",
-    "next": "^12.3.7",
     "null-loader": "^4.0.1",
-    "prettier": "^2.8.8",
-    "sass": "^1.97.3",
-    "serve": "^14.2.6",
-    "typescript": "^5.9.3",
-    "typescript-plugin-css-modules": "^5.2.0"
+    "prettier": "^3.10.3",
+    "serve": "^14.2.8",
+    "tar": "^8.1.9",
+    "toml": "^5.0.1",
+    "typescript": "^5.9.3"
   },
   "overrides": {
     "trim": "1.0.1",
     "prismjs": "^1.30.0",
-    "postcss": ">=8.4.31"
+    "postcss": "^8.5.35"
   },
   "resolutions": {
     "trim": "1.0.1"
+  },
+  "engines": {
+    "node": "^22.13.0 || >=24"
   }
 }

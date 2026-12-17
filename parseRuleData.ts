@@ -1,5 +1,5 @@
 import * as tar from 'tar';
-import { PassThrough } from 'stream';
+import { Readable } from 'node:stream';
 
 import * as toml from 'toml';
 import * as fs from 'fs';
@@ -115,8 +115,8 @@ async function getPrebuiltDetectionRules(
     return threat;
   };
 
-  const addRule = function (buffer) {
-    const ruleContent = toml.parse(buffer);
+  const addRule = function (text: string) {
+    const ruleContent = toml.parse(text);
 
     // Check if ruleContent.rule and ruleContent.hunt exist
     const ruleId = ruleContent.rule?.rule_id || ruleContent.hunt?.uuid;
@@ -195,11 +195,10 @@ async function getPrebuiltDetectionRules(
 
   const githubRulesTarballUrl =
     'https://api.github.com/repos/elastic/detection-rules/tarball';
-  const res = await axios.get(githubRulesTarballUrl, {
+  const res = await axios.get<Readable>(githubRulesTarballUrl, {
     responseType: 'stream',
   });
-  const parser = res.data.pipe(new tar.Parser());
-  parser.on('entry', entry => {
+  for await (const entry of tar.entries(res.data)) {
     if (
       (entry.path.match(/^elastic-detection-rules-.*\/rules\/.*\.toml$/) ||
         entry.path.match(/^elastic-detection-rules-.*\/hunting\/.*\.toml$/) ||
@@ -208,20 +207,9 @@ async function getPrebuiltDetectionRules(
         )) &&
       !entry.path.match(/\/_deprecated\//)
     ) {
-      const contentStream = new PassThrough();
-      entry.pipe(contentStream);
-      let buf = Buffer.alloc(0);
-      contentStream.on('data', function (d) {
-        buf = Buffer.concat([buf, d]);
-      });
-      contentStream.on('end', () => {
-        addRule(buf);
-      });
-    } else {
-      entry.resume();
+      addRule(await entry.text());
     }
-  });
-  await new Promise(resolve => parser.on('finish', resolve));
+  }
 
   console.log(`loaded ${count} rules from prebuilt repository`);
 }

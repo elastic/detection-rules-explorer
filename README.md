@@ -24,7 +24,9 @@ To run the local development environment:
 
 1. Get going with node:
 ```bash
+nvm install
 nvm use
+npm ci
 ```
 
 2. Get the latest rules:
@@ -40,6 +42,9 @@ npm run dev
 ```
 
 From there, open [http://localhost:3000](http://localhost:3000) with your browser to see the result. It will hot reload as you make changes to the site code.
+
+To preview the production export, run `npm run build` followed by `npm start`.
+The build refreshes the rule data and writes the static site to `out/`.
 
 ## How does this get deployed to Github pages?
 

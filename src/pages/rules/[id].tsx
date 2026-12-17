@@ -22,10 +22,10 @@ import Wrapper from '../../components/home/wrapper';
 import { ruleDetailsStyles } from '../../components/details/rule_details.styles';
 import { ruleFilterTypeMap } from '../../lib/ruledata';
 
-const RULES_OUTPUT_PATH = '../../../../src/data/rules/';
+const RULES_OUTPUT_PATH = path.join(process.cwd(), 'src/data/rules');
 
 export const getStaticPaths: GetStaticPaths = async () => {
-  const ids = fs.readdirSync(path.join(__dirname, RULES_OUTPUT_PATH));
+  const ids = fs.readdirSync(RULES_OUTPUT_PATH);
   return {
     paths: ids.map(x => {
       console.log(path.parse(x).name);
@@ -43,10 +43,7 @@ export const getStaticProps: GetStaticProps<{
   rule;
 }> = ({ params }) => {
   const res = JSON.parse(
-    fs.readFileSync(
-      path.join(__dirname, `${RULES_OUTPUT_PATH}${params.id}.json`),
-      'utf8'
-    )
+    fs.readFileSync(path.join(RULES_OUTPUT_PATH, `${params.id}.json`), 'utf8')
   );
   return { props: { rule: res } };
 };

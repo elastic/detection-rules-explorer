@@ -1,13 +1,11 @@
-/* eslint-disable @typescript-eslint/no-var-requires,@typescript-eslint/no-use-before-define,@typescript-eslint/no-empty-function,prefer-template */
+/* eslint-disable @typescript-eslint/no-require-imports, prefer-template */
 const crypto = require('crypto');
 const fs = require('fs');
-const glob = require('glob');
 const path = require('path');
 const iniparser = require('iniparser');
 
 const withBundleAnalyzer = require('@next/bundle-analyzer');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
-const { IgnorePlugin } = require('webpack');
 
 /**
  * If you are deploying your site under a directory other than `/` e.g.
@@ -22,6 +20,7 @@ const pathPrefix = usePathPrefix ? derivePathPrefix() : '';
 const themeConfig = buildThemeConfig();
 
 const nextConfig = {
+  output: 'export',
   compiler: {
     emotion: true,
   },
@@ -34,10 +33,6 @@ const nextConfig = {
    * transparent to (almost all of) the rest of the application.
    */
   basePath: pathPrefix,
-
-  images: {
-    loader: 'custom',
-  },
 
   /**
    * Set custom `process.env.SOMETHING` values to use in the application.
@@ -62,7 +57,7 @@ const nextConfig = {
   // },
 
   /** Customises the build */
-  webpack(config, { isServer }) {
+  webpack(config, { isServer, webpack }) {
     // EUI uses some libraries and features that don't work outside of a
     // browser by default. We need to configure the build so that these
     // features are either ignored or replaced with stub implementations.
@@ -106,7 +101,7 @@ const nextConfig = {
       // Moment ships with a large number of locales. Exclude them, leaving
       // just the default English locale. If you need other locales, see:
       // https://create-react-app.dev/docs/troubleshooting/#momentjs-locales-are-missing
-      new IgnorePlugin({
+      new webpack.IgnorePlugin({
         resourceRegExp: /^\.\/locale$/,
         contextRegExp: /moment$/,
       })
@@ -142,16 +137,20 @@ module.exports = withBundleAnalyzer({
  * @return {ThemeConfig}
  */
 function buildThemeConfig() {
-  const themeFiles = glob.sync(
-    path.join(
-      __dirname,
-      'node_modules',
-      '@elastic',
-      'eui',
-      'dist',
-      'eui_theme_*.min.css'
-    )
+  const themeDir = path.join(
+    __dirname,
+    'node_modules',
+    '@elastic',
+    'eui',
+    'dist'
   );
+  const themeFiles = fs.existsSync(themeDir)
+    ? fs
+        .readdirSync(themeDir)
+        .filter(file => /^eui_theme_.*\.min\.css$/.test(file))
+        .sort()
+        .map(file => path.join(themeDir, file))
+    : [];
 
   const themeConfig = {
     availableThemes: [],
@@ -229,7 +228,6 @@ function derivePathPrefix() {
     if (gitConfig['remote "origin"'] != null) {
       const originUrl = gitConfig['remote "origin"'].url;
 
-      // eslint-disable-next-line prettier/prettier
       return (
         '/' +
         originUrl
