@@ -17,8 +17,9 @@ public/themes
 node_modules
 .next
 
-# Default `next export` output directory
+# Static export and generated Next.js TypeScript declarations
 out
+next-env.d.ts
 
 # TypeScript cache
 tsconfig.tsbuildinfo

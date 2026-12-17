@@ -22,13 +22,11 @@ const Header = () => {
       sections={[
         {
           items: [
-            <Link key="logo-eui" href="/" passHref>
-              <a css={styles.logo}>
-                <EuiIcon type="logoSecurity" size="l" />
-                <EuiTitle size="xxs" css={styles.title}>
-                  <span>Elastic Security Detection Rules</span>
-                </EuiTitle>
-              </a>
+            <Link key="logo-eui" href="/" css={styles.logo}>
+              <EuiIcon type="logoSecurity" size="l" />
+              <EuiTitle size="xxs" css={styles.title}>
+                <span>Elastic Security Detection Rules</span>
+              </EuiTitle>
             </Link>,
           ],
         },

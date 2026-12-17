@@ -18,22 +18,25 @@ jobs:
 
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v6
-      - name: Use Node.js 20.19.3
-        uses: actions/setup-node@v6
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
         with:
-          node-version: '20.19.3'
+          node-version-file: .nvmrc
 
       - name: Installing my packages
         run: npm ci
 
+      - name: Lint
+        run: npm run lint
+
       - name: Build my App
         env:
           PATH_PREFIX: true
-        run: npm run build && npm run export && touch ./out/.nojekyll
+        run: npm run build && touch ./out/.nojekyll
 
       - name: Deploy 🚀
-        uses: JamesIves/github-pages-deploy-action@v4.8.0
+        uses: JamesIves/github-pages-deploy-action@v4.9.0
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRANCH: gh-pages # The branch the action should deploy to.

@@ -25,8 +25,9 @@ interface ThemeProps {
 export const Theme: FunctionComponent<ThemeProps> = ({ children }) => {
   const [colorMode, setColorMode] = useState('light');
 
-  // on initial mount in the browser, use any theme from local storage
+  // Read local storage after hydration so the first render matches the export.
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setColorMode(getTheme());
   }, []);
 

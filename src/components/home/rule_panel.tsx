@@ -5,7 +5,7 @@ import {
   EuiPanel,
   EuiText,
   EuiSpacer,
-  EuiLink,
+  useEuiTheme,
 } from '@elastic/eui';
 import Link from 'next/link';
 
@@ -22,16 +22,15 @@ interface RulePanelProps {
 }
 
 const RulePanel: FunctionComponent<RulePanelProps> = ({ rule }) => {
-  const styles = rulePanelStyles();
+  const { euiTheme } = useEuiTheme();
+  const styles = rulePanelStyles(euiTheme);
 
   return (
     <EuiFlexItem css={styles.item}>
       <EuiPanel>
         <EuiText>
-          <Link href={`/rules/${rule.id}`} passHref>
-            <EuiLink color="text" onClick={null} css={styles.link}>
-              {rule.name}
-            </EuiLink>
+          <Link href={`/rules/${rule.id}`} css={styles.link}>
+            {rule.name}
           </Link>
         </EuiText>
         <LazyLoad>
