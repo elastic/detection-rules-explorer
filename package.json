@@ -38,7 +38,7 @@
     "serve": "^14.2.8",
     "tar": "^8.1.9",
     "toml": "^5.0.1",
-    "typescript": "^5.9.3"
+    "typescript": "^7.0.0"
   },
   "overrides": {
     "trim": "1.0.1",
