@@ -28,7 +28,7 @@
     "@types/node": "^22.20.8",
     "axios": "^1.22.0",
     "copy-webpack-plugin": "^14.0.0",
-    "eslint": "^9.39.5",
+    "eslint": "^10.0.0",
     "eslint-config-next": "^16.5.3",
     "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-prettier": "^5.5.7",
